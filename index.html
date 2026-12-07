@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yashwant Sinha - Off Grid Microgrid Designer</title>
+<style>
+:root{--navy:#102b3f;--ink:#19364b;--teal:#087f8c;--aqua:#dff3f2;--gold:#e2ad52;--paper:#f4f7f8;--white:#fff;--muted:#617585;--line:#dce5e9;--red:#ba4b4b;--green:#29876c;--shadow:0 12px 32px rgba(16,43,63,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}header{background:linear-gradient(115deg,#102b3f,#164e63);color:#fff;padding:24px max(22px,calc((100% - 1320px)/2)) 26px}header .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9bd7d7;font-weight:800}header h1{margin:7px 0 4px;font-size:clamp(26px,4vw,38px);line-height:1.12;letter-spacing:-.03em}header p{max-width:800px;margin:8px 0 0;color:#d2e4eb;font-size:15px}.shell{max-width:1320px;margin:22px auto 50px;padding:0 20px}.topline{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap}.badge{font-size:12px;font-weight:750;color:#126d68;background:#e3f5ef;padding:7px 11px;border-radius:999px}.topline .hint{font-size:13px;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(280px,350px) minmax(0,1fr);gap:18px;align-items:start}.card{background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.controls{padding:20px;position:sticky;top:14px}.card h2{font-size:18px;line-height:1.25;margin:0 0 4px;color:var(--navy)}.sub{font-size:12.5px;color:var(--muted);margin:0 0 17px}.field{margin:15px 0 0}.field label{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:13px;margin-bottom:7px}.field output{font-weight:800;color:var(--teal);font-variant-numeric:tabular-nums}.field input[type=range]{width:100%;accent-color:var(--teal)}.field select{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);font:inherit}.minmax{display:flex;justify-content:space-between;color:#82919c;font-size:10px;margin-top:-3px}.divider{height:1px;background:var(--line);margin:18px 0}.minihead{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#758795;font-weight:800;margin:0 0 4px}.button{border:0;border-radius:10px;background:var(--teal);color:white;font:inherit;font-size:14px;font-weight:800;padding:12px 15px;width:100%;cursor:pointer;transition:transform .12s,background .12s}.button:hover{background:#066b76;transform:translateY(-1px)}.button.secondary{background:#e8f2f4;color:var(--navy);margin-top:8px}.button.secondary:hover{background:#d8ebed}.note{background:#f0f8f8;border-left:3px solid var(--teal);padding:11px 12px;border-radius:7px;font-size:12px;color:#486171;margin-top:15px}.right{display:grid;gap:16px}.intro{padding:18px 20px;display:flex;align-items:flex-start;gap:13px}.icon{height:38px;width:38px;border-radius:11px;background:#e3f5f4;color:var(--teal);display:grid;place-items:center;flex:none;font-size:20px}.intro strong{display:block;font-size:14px;color:var(--navy);margin:0 0 3px}.intro p{font-size:12.5px;color:var(--muted);margin:0}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metric{padding:15px 16px}.metric .label{font-size:11px;color:var(--muted);font-weight:700;line-height:1.3;min-height:28px}.metric .value{font-size:25px;line-height:1.1;letter-spacing:-.03em;color:var(--navy);font-weight:850;margin:5px 0 3px;font-variant-numeric:tabular-nums}.metric .detail{font-size:10.5px;color:#778995}.metric.good .value{color:var(--green)}.metric.bad .value{color:var(--red)}.panel{padding:18px 20px}.panelhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}.panelhead h2{margin:0}.panelhead p{font-size:12px;color:var(--muted);margin:4px 0 0}.scenario-select{padding:8px 10px;border:1px solid var(--line);border-radius:9px;color:var(--ink);background:#fff;font:inherit;font-size:12px;max-width:205px}.chartbox{height:205px;border:1px solid #e5ecef;border-radius:11px;background:linear-gradient(180deg,#fcfefe,#f8fbfc);overflow:hidden}.chartbox svg{display:block;width:100%;height:100%}.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:9px}.key{display:inline-flex;align-items:center;gap:6px}.swatch{width:9px;height:9px;border-radius:50%;display:inline-block}.alert{display:flex;gap:12px;align-items:flex-start;background:#fff0ee;border:1px solid #eabdb7;border-left:5px solid #bd3f37;color:#6d2925;border-radius:10px;padding:13px 14px;margin:0 0 13px;font-size:12px}.alert.stale{background:#fff8e9;border-color:#e7cf9f;border-left-color:#c49335;color:#66512d}.alert.stale strong{color:#715622}.alert .warnicon{font-size:20px;line-height:1;color:#bd3f37;font-weight:900}.alert strong{display:block;color:#9d2f29;font-size:13px;margin-bottom:3px}.alert p{margin:0;color:#6d2925}.status{display:flex;gap:10px;align-items:flex-start;background:#fff8e9;color:#66512d;border:1px solid #f0dfbc;border-radius:10px;padding:12px 13px;margin-top:13px;font-size:12px}.status .dot{height:8px;width:8px;border-radius:50%;background:var(--gold);margin-top:5px;flex:none}.status strong{color:#5c4520}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}.step{border:1px solid var(--line);border-radius:11px;padding:12px;background:#fbfdfd}.step .n{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);font-weight:850}.step strong{display:block;color:var(--navy);font-size:12px;margin:3px 0}.step span{display:block;color:var(--muted);font-size:11px}.footer-note{font-size:11px;color:#728591;margin:3px 2px 0}.pillrow{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:10px}.pill{border:1px solid var(--line);border-radius:999px;padding:4px 8px;font-size:10.5px;color:#536a78;background:white}.pill.active{background:#e4f4ef;color:#207259;border-color:#c7e7dc}.resultsbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:11px}.resultsbar small{color:var(--muted);font-size:11px}.table{border-collapse:collapse;width:100%;font-size:12px}.table th{text-align:left;color:#647986;font-size:10px;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line);padding:8px 5px}.table td{padding:9px 5px;border-bottom:1px solid #edf1f3;font-variant-numeric:tabular-nums}.table tr:last-child td{border:0}.table td:last-child,.table th:last-child{text-align:right}.range-control{accent-color:var(--teal)}.hidden{display:none!important}
+@media(max-width:940px){.layout{grid-template-columns:1fr}.controls{position:static}.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:580px){header{padding:21px 18px}.shell{padding:0 12px;margin-top:14px}.controls,.panel{padding:16px}.metrics{gap:8px}.metric{padding:12px}.metric .value{font-size:22px}.steps{grid-template-columns:1fr}.panelhead{display:block}.scenario-select{margin-top:10px;max-width:100%;width:100%}.chartbox{height:180px}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">Student design studio · standalone simulation</div><h1>Yashwant Sinha - Off Grid Microgrid Designer</h1><p>Size a local system using solar PV, wind turbines, and battery storage. Test whether your design can serve every hour of a year without a utility connection or backup generator.</p></header>
+<main class="shell">
+<div class="topline"><span class="badge">Only three technologies: PV · wind · battery</span><span class="hint">Change the design, then choose <b>Simulate my microgrid</b>.</span></div>
+<div class="layout">
+<aside class="card controls">
+<h2>Build your system</h2><p class="sub">Set the daily electricity use, wind speed, solar irradiance, and equipment sizes.</p>
+<div class="minihead">Community & location</div>
+<div class="field"><label for="load">Daily electricity use <output id="loadOut">240 kWh/day</output></label><input class="range-control" id="load" type="range" min="60" max="1200" step="10" value="240"><div class="minmax"><span>Small site · 60</span><span>Large site · 1,200</span></div></div>
+<div class="field"><label for="profile">Daily load pattern</label><select id="profile"><option value="home">Homes and essential services</option><option value="school">School or learning center</option><option value="clinic">Clinic with evening demand</option></select></div>
+<div class="field"><label for="irradiance">Solar irradiance · clear-sky peak <output id="irradianceOut">800 W/m²</output></label><input class="range-control" id="irradiance" type="range" min="200" max="1000" step="25" value="800"><div class="minmax"><span>200 W/m²</span><span>1,000 W/m²</span></div></div>
+<div class="field"><label for="windSpeed">Average wind speed at turbine <output id="windSpeedOut">7.5 m/s</output></label><input class="range-control" id="windSpeed" type="range" min="0" max="15" step="0.5" value="7.5"><div class="minmax"><span>0 m/s</span><span>15 m/s</span></div></div>
+<div class="divider"></div><div class="minihead">Equipment sizes</div>
+<div class="field"><label for="pv">Solar PV capacity <output id="pvOut">40 kW</output></label><input class="range-control" id="pv" type="range" min="0" max="300" step="2" value="40"><div class="minmax"><span>0 kW</span><span>300 kW</span></div></div>
+<div class="field"><label for="turbines">Wind turbines <output id="turbinesOut">2 turbines</output></label><input class="range-control" id="turbines" type="range" min="0" max="12" step="1" value="2"><div class="minmax"><span>0</span><span>12</span></div></div>
+<div class="field"><label for="turbineSize">Rating per turbine <output id="turbineSizeOut">10 kW</output></label><select id="turbineSize"><option value="2">2 kW · small</option><option value="10" selected>10 kW · community</option><option value="25">25 kW · large</option><option value="50">50 kW · very large</option></select></div>
+<div class="field"><label for="battery">Battery energy capacity <output id="batteryOut">300 kWh</output></label><input class="range-control" id="battery" type="range" min="0" max="3000" step="25" value="300"><div class="minmax"><span>0 kWh</span><span>3,000 kWh</span></div></div>
+<div class="field"><label for="inverter">Battery inverter power <output id="inverterOut">40 kW</output></label><input class="range-control" id="inverter" type="range" min="0" max="250" step="2" value="40"><div class="minmax"><span>0 kW</span><span>250 kW</span></div></div>
+<div class="field"><label for="scenario">Weather year</label><select id="scenario"><option value="typical">Typical year</option><option value="cloudy">Cloudy, low-wind week</option><option value="winter">Low-sun winter year</option></select></div>
+<button id="run" class="button" style="margin-top:18px">Simulate my microgrid</button><button id="reset" class="button secondary">Reset to starter design</button>
+<div class="note"><b>Model assumptions:</b> one-hour time steps, a synthetic weather year, a 10% battery reserve, and 90% round-trip battery efficiency. The model has no grid connection, diesel backup, fuel, or other generation. PV output follows irradiance; turbine output follows a simplified cut-in/rated wind-speed curve.</div>
+</aside>
+<section class="right">
+<div class="card intro"><div class="icon">↗</div><div><strong>Your design must balance energy and time.</strong><p>Annual generation can exceed annual demand and still leave the lights off during a long calm or cloudy spell. The hourly simulation tracks when energy is produced, stored, and needed.</p></div></div>
+<div id="warning" class="alert hidden" role="alert" aria-live="polite"><span class="warnicon">⚠</span><div><strong>POWER DEMAND NOT MET</strong><p id="warningText"></p></div></div>
+<div class="metrics">
+<div class="card metric" id="mCoverage"><div class="label">Electricity demand served</div><div class="value" id="coverage">—</div><div class="detail">served energy ÷ total demand</div></div>
+<div class="card metric" id="mHours"><div class="label">Hours with an outage</div><div class="value" id="outageHours">—</div><div class="detail">any unmet load during the hour</div></div>
+<div class="card metric"><div class="label">Unserved electricity</div><div class="value" id="unserved">—</div><div class="detail">energy demand the system could not meet</div></div>
+<div class="card metric"><div class="label">Renewable energy curtailed</div><div class="value" id="curtailed">—</div><div class="detail">surplus that could not be stored</div></div>
+</div>
+<div class="card panel"><div class="panelhead"><div><h2>Three-day energy balance</h2><p id="chartSubtitle">Hourly demand, generation, and battery state for a sample period.</p></div><select id="chartWindow" class="scenario-select" aria-label="Chart sample period"><option value="stress">Show stress period</option><option value="start">Show first 72 hours</option></select></div><div class="chartbox"><svg id="chart" viewBox="0 0 900 230" role="img" aria-label="Energy balance chart"></svg></div><div class="legend"><span class="key"><i class="swatch" style="background:#173f59"></i>Demand</span><span class="key"><i class="swatch" style="background:#21a587"></i>Total generation</span><span class="key"><i class="swatch" style="background:#86c9aa"></i>Solar PV</span><span class="key"><i class="swatch" style="background:#5085bd"></i>Wind</span><span class="key"><i class="swatch" style="background:#e2ad52"></i>Battery state of charge</span></div><div id="status" class="status"><i class="dot"></i><div><strong>Ready for your first run.</strong> Start with the default design, simulate it, then change one equipment size at a time.</div></div><div class="resultsbar"><small id="summary">Set your design and run the hourly simulation.</small><small id="weatherLabel"></small></div></div>
+<div class="card panel"><div class="panelhead"><div><h2>Changing load throughout a typical day</h2><p>Daily energy sets the total; the load profile shifts consumption across the hours. The evening peak can matter even when daily energy is unchanged.</p></div></div><div class="chartbox" style="height:170px"><svg id="loadChart" viewBox="0 0 900 190" role="img" aria-label="Typical daily electricity demand by hour"></svg></div><div class="legend"><span class="key"><i class="swatch" style="background:#173f59"></i>Demand by hour</span><span class="key"><i class="swatch" style="background:#087f8c"></i>Daily average demand</span></div><p class="footer-note" id="loadSummary"></p></div>
+<div class="card panel"><div class="panelhead"><div><h2>Design workflow</h2><p>Use the model as a learning tool. Compare alternatives and explain your trade-offs.</p></div></div><div class="steps"><div class="step"><div class="n">01 · Explore</div><strong>Run a starting design</strong><span>Record the served load, outages, and surplus energy.</span></div><div class="step"><div class="n">02 · Improve</div><strong>Change one size at a time</strong><span>Test more PV, turbines, battery energy, or inverter power.</span></div><div class="step"><div class="n">03 · Defend</div><strong>Survive the stress period</strong><span>Explain how your design responds when sun and wind are scarce.</span></div></div><div class="pillrow"><span class="pill active">No grid imports</span><span class="pill active">No fossil backup</span><span class="pill">Synthetic conditions</span></div></div>
+<div class="footer-note">Educational screening model. Weather and load profiles are illustrative, equipment aging and maintenance are not included, and results are not a construction design.</div>
+</section>
+</div></main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id); const H=8760, reserve=.10, eta=Math.sqrt(.90);
+const controls=['load','pv','turbines','turbineSize','battery','inverter','profile','irradiance','windSpeed','scenario'];
+let result=null, lastRun=null;
+const fmt=(n,d=0)=>Number(n).toLocaleString(undefined,{maximumFractionDigits:d,minimumFractionDigits:d});
+function seedNoise(t,seed){let x=Math.sin((t+seed)*12.9898+78.233)*43758.5453;return x-Math.floor(x)}
+function turbinePowerFraction(speed){if(speed<3||speed>=25)return 0;if(speed>=12)return 1;return Math.max(0,Math.min(1,(speed**3-3**3)/(12**3-3**3)))}
+function resourceAt(t,irradiance,meanWind,scenario){
+ const day=Math.floor(t/24),hod=t%24,year=day/365,season=Math.cos(2*Math.PI*(year-.08));
+ const sunrise=6.4+1.2*Math.cos(2*Math.PI*(year-.03)), sunset=18.2-1.2*Math.cos(2*Math.PI*(year-.03));
+ const daylight=Math.max(0,Math.sin(Math.PI*Math.max(0,Math.min(1,(hod-sunrise)/(sunset-sunrise)))));
+ let cloud=.62+.25*Math.sin(2*Math.PI*day/11+1.7)+.12*Math.sin(2*Math.PI*day/37);
+ cloud=Math.max(.12,Math.min(1,cloud*(.78+.38*seedNoise(day,17))));
+ let solarWm2=daylight*cloud*irradiance*(.78-.17*season);
+ let windSpeed=meanWind*(.66+.48*seedNoise(t,91)+.10*Math.sin(2*Math.PI*t/24+1.3));
+ windSpeed=Math.max(0,windSpeed);
+ if(scenario==='cloudy'&&day>=178&&day<185){solarWm2*=.18;windSpeed*=.30}
+ if(scenario==='winter'){solarWm2*=.72;windSpeed*=.92}
+ return {solarWm2,windFraction:turbinePowerFraction(windSpeed),windSpeed,season,day,hod};
+}
+function loadFactor(hod,profile,day){
+ let v;
+ if(profile==='school'){v=hod>=7&&hod<18?1.55:hod>=18&&hod<21?.72:.28;v*=1+.08*Math.sin(day*2*Math.PI/7)}
+ else if(profile==='clinic'){v=hod>=17&&hod<23?1.48:hod>=7&&hod<17?1.14:.72}
+ else {v=hod>=6&&hod<9?1.28:hod>=17&&hod<23?1.62:hod>=23||hod<6?.72:.88}
+ return v;
+}
+function simulate(){
+ const daily=+$('load').value,pv=+$('pv').value,nt=+$('turbines').value,tr=+$('turbineSize').value,batt=+$('battery').value,inv=+$('inverter').value,profile=$('profile').value,irradiance=+$('irradiance').value,meanWind=+$('windSpeed').value,scenario=$('scenario').value;
+ const raw=Array.from({length:24},(_,h)=>loadFactor(h,profile,h)); const avg=raw.reduce((a,b)=>a+b,0)/24; const stressStart=scenario==='winter'?10:178,stressEnd=stressStart+7;
+ const demand=Array(H); let soc=batt*.70,unserved=0,served=0,curtailed=0,genSum=0,solarSum=0,windSum=0,outageHours=0,fullHours=0,discharged=0,charged=0,minSoc=soc,peakLoad=0,stressUnserved=0,stressDemand=0;
+ const records=new Array(H); const seasonLoads=Array(H);
+ for(let t=0;t<H;t++){
+  const day=Math.floor(t/24),hod=t%24,r=resourceAt(t,irradiance,meanWind,scenario);
+  const seasonal=1+.10*r.season;
+  const load=daily/24*(raw[hod]/avg)*seasonal;
+  const solar=pv*(r.solarWm2/1000)*.90,wind=nt*tr*r.windFraction,generation=solar+wind;
+  const direct=Math.min(load,generation); let deficit=load-direct,surplus=generation-direct;
+  const charge=Math.min(surplus,inv,(batt*0.95-soc)/eta); const safeCharge=Math.max(0,charge);
+  soc+=safeCharge*eta; surplus-=safeCharge; charged+=safeCharge;
+  const canDischarge=Math.max(0,(soc-batt*reserve)*eta);
+  const discharge=Math.min(deficit,inv,canDischarge); soc-=discharge/eta; deficit-=discharge; discharged+=discharge;
+  const covered=load-deficit; served+=covered; unserved+=deficit; curtailed+=Math.max(0,surplus);genSum+=generation;solarSum+=solar;windSum+=wind;
+  if(deficit>1e-6)outageHours++;else fullHours++;
+  if(day>=stressStart&&day<stressEnd){stressUnserved+=deficit;stressDemand+=load}
+  if(t%24===0) seasonLoads[day]=load;
+  peakLoad=Math.max(peakLoad,load);minSoc=Math.min(minSoc,soc);
+  records[t]={load,generation,soc,solar,wind,unserved:deficit,day,hod};
+ }
+ const totalDemand=daily*365,coverage=100*served/totalDemand,stressCoverage=stressDemand?100*(1-stressUnserved/stressDemand):100;
+ const cycles=batt?discharged/batt:0,autonomy=batt?Math.max(0,(batt*(1-reserve))/ (daily/24)):0;
+ result={records,coverage,unserved,curtailed,genSum,solarSum,windSum,outageHours,fullHours,discharged,charged,cycles,autonomy,peakLoad,minSoc,stressCoverage,stressDemand,totalDemand,scenario,stressIndex:stressStart*24};
+ lastRun={daily,pv,nt,tr,batt,inv,profile,irradiance,meanWind,scenario}; render(); drawLoadChart();
+}
+function render(){if(!result)return;const r=result;
+ $('coverage').textContent=fmt(r.coverage,1)+'%'; $('outageHours').textContent=fmt(r.outageHours);$('unserved').textContent=fmt(r.unserved/1000,1)+' MWh';$('curtailed').textContent=fmt(r.curtailed/1000,1)+' MWh';
+ $('mCoverage').classList.toggle('good',r.coverage>=99.99);$('mCoverage').classList.toggle('bad',r.coverage<99.99);$('mHours').classList.toggle('bad',r.outageHours>0);
+ const miss=r.unserved>0.1; $('warning').classList.toggle('hidden',!miss); $('warning').classList.remove('stale'); if(miss){const c=lastRun,name={typical:'Typical year',cloudy:'Cloudy, low-wind week',winter:'Low-sun winter year'}[c.scenario],windRated=c.nt*c.tr; $('warningText').textContent=`Under “${name},” this sizing does not fully meet the ${fmt(c.daily)} kWh/day demand. Simulated setup: PV ${fmt(c.pv)} kW; wind ${c.nt} × ${fmt(c.tr)} kW (${fmt(windRated)} kW total); battery ${fmt(c.batt)} kWh with ${fmt(c.inv)} kW inverter; solar irradiance ${fmt(c.irradiance)} W/m² and average wind ${c.meanWind.toFixed(1)} m/s. Unserved: ${fmt(r.unserved,0)} kWh/year across ${fmt(r.outageHours)} outage hours. Increase or rebalance capacity, then simulate again.`;}
+ $('summary').textContent=`${fmt(r.genSum/1000,0)} MWh total · PV ${fmt(r.solarSum/1000,0)} · wind ${fmt(r.windSum/1000,0)} · ${fmt(r.cycles,0)} battery cycles · peak load ${fmt(r.peakLoad,1)} kW`;
+ $('weatherLabel').textContent=$('scenario').selectedOptions[0].text;
+ const low=r.coverage<95; const stress=r.scenario!=='typical'?r.stressCoverage:null;
+ if(low){$('status').innerHTML=`<i class="dot" style="background:#ba4b4b"></i><div><strong>Design leaves demand unmet.</strong> ${fmt(r.coverage,1)}% of annual electricity was served. Try more PV, more wind capacity, more battery energy, or a higher inverter power; then compare reliability and surplus generation.</div>`;$('status').style.background='#fff2f0';$('status').style.borderColor='#efd3ce'}
+ else if(stress!==null&&r.scenario!=='typical'&&stress<95){$('status').innerHTML=`<i class="dot"></i><div><strong>Annual results hide a weak stress week.</strong> During this weather case, the system served ${fmt(stress,1)}% of demand. Test a larger battery or a more balanced solar-wind mix.</div>`;$('status').style.background='#fff8e9';$('status').style.borderColor='#f0dfbc'}
+ else {$('status').innerHTML=`<i class="dot" style="background:#29876c"></i><div><strong>Design served ${fmt(r.coverage,1)}% of annual demand.</strong> Check excess generation and the stress period before calling the system reliable. No backup source is available in this model.</div>`;$('status').style.background='#eef8f3';$('status').style.borderColor='#d4ebdd'}
+ drawChart();
+}
+function drawChart(){
+ const svg=$('chart'),r=result;if(!r)return;const start=$('chartWindow').value==='start'?0:r.stressIndex; const pts=r.records.slice(start,start+72); if(pts.length<72)return;
+ const W=900,Hh=230,L=46,R=15,T=17,B=29,gw=W-L-R,gh=Hh-T-B;const max=Math.max(1,...pts.map(x=>Math.max(x.load,x.generation)));const yMax=Math.ceil(max/10)*10;const battMax=+$('battery').value||1;
+ let out=`<rect x="0" y="0" width="900" height="230" fill="#fbfdfd"/>`;
+ for(let k=0;k<=4;k++){const y=T+gh*k/4,val=yMax*(1-k/4);out+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#e7eef1"/><text x="${L-9}" y="${y+4}" text-anchor="end" font-size="10" fill="#7b8c97">${fmt(val,0)}</text>`}
+ for(let k=0;k<=6;k++){const x=L+gw*k/6;out+=`<line x1="${x}" y1="${T}" x2="${x}" y2="${T+gh}" stroke="#eff3f5"/><text x="${x}" y="${Hh-8}" text-anchor="middle" font-size="10" fill="#7b8c97">+${k*12}h</text>`}
+ const line=(key,color,width)=>{let d='';pts.forEach((p,i)=>{let x=L+gw*i/(pts.length-1),y=T+gh*(1-p[key]/yMax);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)+' '});return `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"/>`};
+ out+=line('generation','#21a587',2.3)+line('solar','#86c9aa',1.7)+line('wind','#5085bd',1.7)+line('load','#173f59',2.4);
+ let bd='';pts.forEach((p,i)=>{let x=L+gw*i/(pts.length-1),y=T+gh*(1-Math.min(1,p.soc/battMax));bd+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)+' '});out+=`<path d="${bd}" fill="none" stroke="#e2ad52" stroke-width="1.8" stroke-dasharray="5 4"/>`;
+ pts.forEach((p,i)=>{if(p.unserved>0){let x=L+gw*i/(pts.length-1),y=T+gh*(1-p.load/yMax);out+=`<circle cx="${x}" cy="${y}" r="3.2" fill="#ba4b4b"/>`}});
+ out+=`<text x="${L}" y="12" font-size="10" fill="#748792">kW · state of charge uses battery capacity scale</text>`;svg.innerHTML=out;
+ const endday=pts[0].day+3;$('chartSubtitle').textContent=$('chartWindow').value==='start'?'First 72 simulated hours · output is driven by your equipment settings.':`72-hour sample · simulated days ${pts[0].day+1}–${endday} · red markers show unmet load.`;
+}
+function drawLoadChart(){
+ const svg=$('loadChart');if(!svg)return;const daily=+$('load').value,profile=$('profile').value,raw=Array.from({length:24},(_,h)=>loadFactor(h,profile,0)),avg=raw.reduce((a,b)=>a+b,0)/24,vals=raw.map(v=>daily/24*v/avg),peak=Math.max(...vals);
+ const W=900,Hh=190,L=48,R=18,T=17,B=28,gw=W-L-R,gh=Hh-T-B,yMax=Math.ceil(peak/5)*5||5;let out='<rect width="900" height="190" fill="#fbfdfd"/>';
+ for(let k=0;k<=4;k++){const y=T+gh*k/4,val=yMax*(1-k/4);out+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#e7eef1"/><text x="${L-9}" y="${y+4}" text-anchor="end" font-size="10" fill="#7b8c97">${fmt(val,0)}</text>`}
+ for(let h=0;h<=24;h+=4){const x=L+gw*h/24;out+=`<line x1="${x}" y1="${T}" x2="${x}" y2="${T+gh}" stroke="#eff3f5"/><text x="${x}" y="${Hh-8}" text-anchor="middle" font-size="10" fill="#7b8c97">${h}:00</text>`}
+ const avgY=T+gh*(1/(yMax/(daily/24)));out+=`<line x1="${L}" y1="${avgY}" x2="${W-R}" y2="${avgY}" stroke="#087f8c" stroke-width="1.7" stroke-dasharray="5 4"/>`;
+ let d='';vals.forEach((v,h)=>{const x=L+gw*h/23,y=T+gh*(1-v/yMax);d+=(h?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)+' '});out+=`<path d="${d}" fill="none" stroke="#173f59" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+ $('loadChart').innerHTML=out;$('loadSummary').textContent=`This profile uses ${fmt(daily)} kWh/day on average; typical-day peak is about ${fmt(peak,1)} kW. Adjust daily use or profile to see the load curve change.`;
+}
+function sync(){ $('loadOut').textContent=fmt(+$('load').value)+' kWh/day';$('pvOut').textContent=fmt(+$('pv').value)+' kW';$('turbinesOut').textContent=fmt(+$('turbines').value)+(+$('turbines').value===1?' turbine':' turbines');$('turbineSizeOut').textContent=fmt(+$('turbineSize').value)+' kW';$('batteryOut').textContent=fmt(+$('battery').value)+' kWh';$('inverterOut').textContent=fmt(+$('inverter').value)+' kW';$('irradianceOut').textContent=fmt(+$('irradiance').value)+' W/m²';$('windSpeedOut').textContent=(+$('windSpeed').value).toFixed(1)+' m/s';drawLoadChart();}
+controls.forEach(id=>$(id).addEventListener('input',sync));controls.forEach(id=>$(id).addEventListener('change',()=>{sync();if(result){$('summary').textContent='Design changed. Run the simulation again to update the results.';if(!$('warning').classList.contains('hidden')){$('warning').classList.add('stale');$('warningText').textContent='This warning describes the previous simulated equipment sizing and weather settings. Run the simulation again to evaluate your current choices.'}}}));
+$('run').addEventListener('click',simulate);$('chartWindow').addEventListener('change',drawChart);
+$('reset').addEventListener('click',()=>{const v={load:240,pv:40,turbines:2,turbineSize:10,battery:300,inverter:40,profile:'home',irradiance:800,windSpeed:7.5,scenario:'typical'};Object.entries(v).forEach(([k,x])=>$(k).value=x);sync();simulate()});sync();simulate();
+})();
+</script>
+</body>
+</html>
